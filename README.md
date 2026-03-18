@@ -1,46 +1,74 @@
-# Getting Started with Create React App
+# FakeStore
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
 
-In the project directory, you can run:
+A React-based e-commerce storefront built as a frontend technical assessment. It pulls data from the [Fake Store API](https://fakestoreapi.com) and covers product browsing, filtering, cart management, and user authentication.
 
-### `npm start`
+<img width="1462" height="753" alt="Screenshot 2026-03-18 at 6 52 51 AM" src="https://github.com/user-attachments/assets/784d9387-9b7f-49b4-a8a7-74a60743ec62" />
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+**Live demo →** [https://frontend-technical-assessment-zeta.vercel.app/](https://frontend-technical-assessment-zeta.vercel.app/)
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Features
 
-### `npm test`
+- **Product listing** with sorting (price asc/desc, category), category filtering, and pagination (10 items per page)
+- **Product details** page with full info, star ratings, and back navigation
+- **Create product** form with validation — POSTs to the Fake Store API
+- **Shopping cart** with quantity controls, item removal, and order summary
+- **Authentication** via `/auth/login` — protected routes for cart and product creation, user info persisted in localStorage
+- Responsive layout with a mobile hamburger menu
+- Loading, error, and empty states throughout
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tech Stack
 
-### `npm run build`
+| Tool                       | Purpose             |
+| -------------------------- | ------------------- |
+| React 19 + TypeScript      | UI framework        |
+| React Router v7            | Client-side routing |
+| React Context + useReducer | State management    |
+| styled-components          | Styling             |
+| Axios                      | HTTP client         |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Getting Started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# install dependencies
+npm install
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# start the dev server (opens on http://localhost:3000)
+npm start
+```
 
-### `npm run eject`
+### Other scripts
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+| Command         | What it does                           |
+| --------------- | -------------------------------------- |
+| `npm run build` | Creates a production build in `build/` |
+| `npm test`      | Runs the test suite in watch mode      |
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```
+src/
+├── components/
+│   ├── auth/          # ProtectedRoute
+│   ├── layout/        # Header, Layout
+│   ├── product/       # ProductCard, ProductFilters
+│   └── ui/            # LoadingSpinner, ErrorMessage, EmptyState, Pagination
+├── context/           # AuthContext, CartContext, ProductContext
+├── pages/             # ProductListPage, ProductDetailsPage, CreateProductPage, LoginPage, CartPage
+├── services/          # Axios API client
+├── styles/            # Theme tokens, global styles
+└── types/             # TypeScript interfaces (Product, Auth)
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Auth
 
-## Learn More
+The Fake Store API provides a handful of test users. You can log in with:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Username   | Password |
+| ---------- | -------- |
+| `mor_2314` | `83r5^_` |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+After logging in, the token and user info are saved to localStorage so you stay signed in across refreshes.
+
